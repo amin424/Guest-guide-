@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پوستر QR اتاق</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header><h1 id="name"></h1><p>برای دیدن راهنمای اقامت اسکن کنید<br>Scan for your stay guide</p></header>
+<main><section style="text-align:center"><p><input id="url" type="url" dir="ltr" placeholder="https://example.com/guide/" aria-label="نشانی راهنما"></p><div id="qr"></div><p id="msg">نشانی راهنما را وارد کنید، سپس صفحه را چاپ کنید.</p></section></main>
+<style>input{max-width:24rem}#qr svg{width:100%;max-width:18rem;height:auto;background:#fff}@media print{input,#msg{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+<script src="config.js"></script><script src="qrcode.js"></script>
+<script>
+document.getElementById("name").textContent=GUIDE.name[0];
+document.getElementById("url").oninput=function(){var box=document.getElementById("qr"),v=this.value.trim();box.innerHTML="";if(!/^https?:\/\/.+/.test(v))return;try{var q=qrcode(0,"M");q.addData(v);q.make();box.innerHTML=q.createSvgTag({cellSize:8,margin:32,scalable:true});}catch(e){box.textContent="نشانی خیلی طولانی است.";}};
+</script></body></html>
